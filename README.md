@@ -163,8 +163,18 @@ npm run measure     # 变体：
   # RUNS=10 npm run measure      更多轮次
   # WARM=1 npm run measure       增加同会话 SW 回访测量
 node measure/functional.mjs       # 功能验证（懒加载分包、SDK、无报错）
+node measure/subpath.mjs          # GitHub Pages 子路径形态验证（/ultra-lcp/ 前缀 + SW）
+node measure/live.mjs             # 生产环境（线上 URL）端到端验证
 npm run dev           # 开发模式
 ```
+
+### 线上部署（GitHub Pages）
+
+仓库 `Watanabehato/ultra-lcp`，Pages 地址：**https://watanabehato.github.io/ultra-lcp/**
+
+- `.github/workflows/deploy.yml`：push 到 main 时自动 `npm ci && npm run build` 并发布 `dist/`；
+- 构建产物使用**相对 base（`base: './'`）+ 相对资源 URL**，因此子路径托管一切正常；
+- 线上已通过 `measure/live.mjs` 验证：页面/资源/Service Worker 均正常，无 404、无控制台报错。
 
 验证要点自检清单：
 
