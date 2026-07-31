@@ -1,0 +1,146 @@
+[
+  {
+    "id": "g-01",
+    "title": "极光 · Aurora",
+    "alt": "蓝紫色调的分层极光抽象背景",
+    "width": 1440,
+    "height": 810,
+    "size": "AVIF 12KB",
+    "avif": {
+      "480": "./img/gallery/g-01-480.avif",
+      "960": "./img/gallery/g-01-960.avif",
+      "1440": "./img/gallery/g-01-1440.avif"
+    },
+    "webp": {
+      "480": "./img/gallery/g-01-480.webp",
+      "960": "./img/gallery/g-01-960.webp",
+      "1440": "./img/gallery/g-01-1440.webp"
+    }
+  },
+  {
+    "id": "g-02",
+    "title": "暮色 · Sunset",
+    "alt": "紫红橙渐变的暮色抽象背景",
+    "width": 1440,
+    "height": 810,
+    "size": "AVIF 46KB",
+    "avif": {
+      "480": "./img/gallery/g-02-480.avif",
+      "960": "./img/gallery/g-02-960.avif",
+      "1440": "./img/gallery/g-02-1440.avif"
+    },
+    "webp": {
+      "480": "./img/gallery/g-02-480.webp",
+      "960": "./img/gallery/g-02-960.webp",
+      "1440": "./img/gallery/g-02-1440.webp"
+    }
+  },
+  {
+    "id": "g-03",
+    "title": "深海 · Ocean",
+    "alt": "青蓝色调的海浪层抽象背景",
+    "width": 1440,
+    "height": 810,
+    "size": "AVIF 55KB",
+    "avif": {
+      "480": "./img/gallery/g-03-480.avif",
+      "960": "./img/gallery/g-03-960.avif",
+      "1440": "./img/gallery/g-03-1440.avif"
+    },
+    "webp": {
+      "480": "./img/gallery/g-03-480.webp",
+      "960": "./img/gallery/g-03-960.webp",
+      "1440": "./img/gallery/g-03-1440.webp"
+    }
+  },
+  {
+    "id": "g-04",
+    "title": "林海 · Forest",
+    "alt": "深绿与亮绿交错的林间抽象背景",
+    "width": 1440,
+    "height": 810,
+    "size": "AVIF 44KB",
+    "avif": {
+      "480": "./img/gallery/g-04-480.avif",
+      "960": "./img/gallery/g-04-960.avif",
+      "1440": "./img/gallery/g-04-1440.avif"
+    },
+    "webp": {
+      "480": "./img/gallery/g-04-480.webp",
+      "960": "./img/gallery/g-04-960.webp",
+      "1440": "./img/gallery/g-04-1440.webp"
+    }
+  },
+  {
+    "id": "g-05",
+    "title": "余烬 · Ember",
+    "alt": "橙红渐变的烈焰抽象背景",
+    "width": 1440,
+    "height": 810,
+    "size": "AVIF 12KB",
+    "avif": {
+      "480": "./img/gallery/g-05-480.avif",
+      "960": "./img/gallery/g-05-960.avif",
+      "1440": "./img/gallery/g-05-1440.avif"
+    },
+    "webp": {
+      "480": "./img/gallery/g-05-480.webp",
+      "960": "./img/gallery/g-05-960.webp",
+      "1440": "./img/gallery/g-05-1440.webp"
+    }
+  },
+  {
+    "id": "g-06",
+    "title": "薰衣草 · Lavender",
+    "alt": "紫丁香色调的柔和抽象背景",
+    "width": 1440,
+    "height": 810,
+    "size": "AVIF 17KB",
+    "avif": {
+      "480": "./img/gallery/g-06-480.avif",
+      "960": "./img/gallery/g-06-960.avif",
+      "1440": "./img/gallery/g-06-1440.avif"
+    },
+    "webp": {
+      "480": "./img/gallery/g-06-480.webp",
+      "960": "./img/gallery/g-06-960.webp",
+      "1440": "./img/gallery/g-06-1440.webp"
+    }
+  },
+  {
+    "id": "g-07",
+    "title": "鎏金 · Gold",
+    "alt": "琥珀金色的暖调抽象背景",
+    "width": 1440,
+    "height": 810,
+    "size": "AVIF 13KB",
+    "avif": {
+      "480": "./img/gallery/g-07-480.avif",
+      "960": "./img/gallery/g-07-960.avif",
+      "1440": "./img/gallery/g-07-1440.avif"
+    },
+    "webp": {
+      "480": "./img/gallery/g-07-480.webp",
+      "960": "./img/gallery/g-07-960.webp",
+      "1440": "./img/gallery/g-07-1440.webp"
+    }
+  },
+  {
+    "id": "g-08",
+    "title": "冰川 · Glacier",
+    "alt": "蓝白相间的冰川抽象背景",
+    "width": 1440,
+    "height": 810,
+    "size": "AVIF 68KB",
+    "avif": {
+      "480": "./img/gallery/g-08-480.avif",
+      "960": "./img/gallery/g-08-960.avif",
+      "1440": "./img/gallery/g-08-1440.avif"
+    },
+    "webp": {
+      "480": "./img/gallery/g-08-480.webp",
+      "960": "./img/gallery/g-08-960.webp",
+      "1440": "./img/gallery/g-08-1440.webp"
+    }
+  }
+]

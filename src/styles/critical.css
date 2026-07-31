@@ -1,0 +1,256 @@
+/* ============================================================
+   CRITICAL CSS —— 构建时内联进 index.html（消除渲染阻塞请求）
+   只包含首屏（topbar + hero + footer 骨架）需要的样式。
+   首屏之外的全部样式在 src/styles/global.css 中异步加载。
+   ============================================================ */
+
+:root {
+  --bg: #0b0e14;
+  --bg-soft: #11151f;
+  --card: #141a26;
+  --border: #232b3a;
+  --text: #eef1f7;
+  --text-muted: #98a2b8;
+  --accent: #7c5cff;
+  --accent-2: #00c9a7;
+  --grad: linear-gradient(135deg, #7c5cff 0%, #00c9a7 100%);
+  --radius: 16px;
+  --font:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- 顶部导航（静态，内联样式即可呈现） ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  background: rgba(11, 14, 20, 0.92);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: 17px;
+}
+
+.topbar__logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--grad);
+  flex: none;
+}
+
+.topbar__nav {
+  display: flex;
+  gap: 4px;
+}
+
+.topbar__nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.topbar__nav a:hover,
+.topbar__nav a:focus-visible {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 560px) {
+  .topbar__nav a:not([data-always]) {
+    display: none;
+  }
+}
+
+/* ---------- Hero（LCP 元素 = 大标题文本） ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(40px, 8vw, 96px) clamp(16px, 4vw, 40px);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.hero__kicker {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+/* LCP：占满视口宽度的大号文本，只依赖内联 CSS 即可绘制 */
+.hero__title {
+  margin: 0 0 18px;
+  font-size: clamp(2.9rem, 8vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  /* 注意：避免在 LCP 元素上使用 filter / backdrop-filter 等昂贵特效，
+     它们会推迟「渲染完成」的时刻，从而拉高 LCP（见 README 分析）。
+     显式关闭继承的 optimizeLegibility 整形开销，进一步压低 LCP 文本的绘制成本。 */
+  color: var(--text);
+  text-rendering: auto;
+}
+
+.hero__sub {
+  margin: 0 0 28px;
+  max-width: 56ch;
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: var(--text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--grad);
+  color: #0b0e14;
+  box-shadow: 0 8px 24px rgba(124, 92, 255, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent);
+}
+
+/* 首屏统计胶囊：纯文本 + 内联样式，无任何图片 */
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero__stats li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.hero__stats strong {
+  color: var(--text);
+}
+
+/* Hero 媒体：背景图（background-image 不是 LCP 候选，把图片移出 LCP 路径），
+   image-set 优先 AVIF，其次 WebP。 */
+.hero__media {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 400px; /* 关键：把 Hero 图控制在比标题文本更小的面积，保证 LCP 候选永远是文本 */
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  background-position: center;
+  background-size: cover;
+  background-image: image-set(
+    url('./img/hero-1280.avif') type('image/avif') 1x,
+    url('./img/hero-1280.webp') type('image/webp') 1x
+  );
+}
+
+/* 顶部渐隐，增加质感（纯 CSS，非 LCP 候选） */
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 14, 20, 0.05) 0%, transparent 40%, rgba(11, 14, 20, 0.25) 100%);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* ---------- 页脚（静态） ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 28px clamp(16px, 4vw, 40px);
+  color: var(--text-muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="首屏加载速度（LCP）极限挑战：包含多张高清图片、第三方 SDK、ECharts/Three.js 与复杂样式的 SPA，在 3G 慢速网络下把 LCP 压进 1.5s。" />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>UltraLCP · 3G 慢速网络下 1.5s 首屏挑战</title>
+
+    <!-- 内联 favicon（避免一次多余的 favicon 请求） -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300c9a7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 22 16 8l7 14h-4.2l-2.8-5.6L13.2 22z' fill='%230b0e14'/%3E%3C/svg%3E" />
+
+    <!-- 构建时由 vite 插件替换为内联关键 CSS（首屏样式，零外部 CSS 请求） -->
+    <!--@critical-css-->
+
+    <!-- 预加载首屏 Hero 图（AVIF）。它是装饰性视觉资源，刻意不给 fetchpriority=high，
+         不抢占入口 JS / react-vendor 的带宽；LCP 由 hero 大标题文本承担，无需等它。
+         相对 URL：兼容 GitHub Pages 子路径部署。 -->
+    <link rel="preload" as="image" href="./img/hero-1280.avif" type="image/avif" />
+  </head>
+  <body>
+    <!-- ================= 静态首屏外壳（不依赖 JS，保证 LCP 秒出） ================= -->
+
+    <header class="topbar">
+      <a class="topbar__brand" href="#hero" aria-label="UltraLCP 首页">
+        <span class="topbar__logo" aria-hidden="true"></span>
+        <span>UltraLCP</span>
+      </a>
+      <nav class="topbar__nav" aria-label="主导航">
+        <a href="#hero" data-always>概览</a>
+        <a href="#app" data-always>图库</a>
+        <a href="#app" data-tab="dashboard">数据看板</a>
+        <a href="#app" data-tab="scene">3D 场景</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero：LCP 候选 = hero__title（大标题文本），只用内联 CSS 即可首帧绘制 -->
+      <section class="hero" id="hero">
+        <div class="hero__content">
+          <p class="hero__kicker">首屏加载速度 · LCP 极限挑战</p>
+          <h1 class="hero__title">慢如 3G，快如闪电。<br />LCP &lt; 1.5s。</h1>
+          <p class="hero__sub">
+            一个塞满高清图片、第三方 SDK、ECharts 与 Three.js 的 SPA，
+            在 400kbps / 400ms RTT 的慢速 3G 下，最大内容绘制依然打进 1.5 秒。
+            关键渲染路径、代码分割、预加载与缓存，缺一不可。
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="#app" data-tab="gallery">浏览图库</a>
+            <a class="btn btn--ghost" href="#app" data-tab="dashboard">查看数据看板</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong>0</strong> 渲染阻塞样式表</li>
+            <li><strong>0</strong> 首屏阻塞脚本</li>
+            <li><strong>&lt;5KB</strong> 关键字节（br）</li>
+            <li><strong>6</strong> 个 JS 分包 · 3 个库级按需</li>
+          </ul>
+        </div>
+        <div class="hero__media" role="img" aria-label="生成式高清抽象背景图"></div>
+      </section>
+
+      <!-- React 应用挂载点（首屏下方：图库 / 看板 / 3D 场景） -->
+      <div id="root"></div>
+    </main>
+
+    <footer class="site-footer">
+      <span>UltraLCP — 首屏加载速度（LCP）极限挑战</span>
+      <span>构建产物已开启 immutable 缓存 + Service Worker 预缓存</span>
+    </footer>
+
+    <!-- Service Worker 注册：放在 load 事件后，绝不干扰首屏。
+         相对 URL：SW 作用域自动落在部署子路径下（如 /ultra-lcp/）。 -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {})
+        })
+      }
+    </script>
+
+    <!-- 入口模块：module 脚本天然 defer，不阻塞首帧绘制；构建时由 Vite 替换为哈希产物 -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

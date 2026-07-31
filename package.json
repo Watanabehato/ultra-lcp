@@ -1,0 +1,35 @@
+{
+  "name": "ultra-lcp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "首屏加载速度（LCP）极限挑战：在 3G 慢速网络下把 LCP 压进 1.5s 的 SPA",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "gen:images": "node scripts/generate-images.mjs",
+    "build": "vite build",
+    "precompress": "node scripts/precompress.mjs",
+    "build:all": "npm run gen:images && vite build && node scripts/precompress.mjs",
+    "serve": "node server/server.mjs",
+    "measure": "npm run build:all && node measure/measure.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "echarts": "^5.6.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.178.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "puppeteer-core": "^24.6.0",
+    "sharp": "^0.34.2",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}
